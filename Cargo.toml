@@ -1,0 +1,9 @@
+[package]
+name = "tagmata"
+version = "0.0.0"
+edition = "2021"
+description = "Reserved name: common building blocks for the Ant suite (no code yet)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ThinkersJournal/tagmata"
+readme = "README.md"
+publish = true
