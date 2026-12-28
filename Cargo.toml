@@ -1,6 +1,6 @@
 [package]
 name = "tagmata"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2024"
 rust-version = "1.89"
 description = "Common building blocks for the Ant suite: one source for a program's name, version and about text, and a shared exit-code convention."
@@ -24,3 +24,6 @@ check = ["dep:toml"]
 
 [dependencies]
 toml = { version = "1.2.3", optional = true }
+
+[dev-dependencies]
+serde_json = "1.0.157"
