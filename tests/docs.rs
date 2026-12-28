@@ -68,4 +68,11 @@ fn the_readme_check_snippets_are_the_tested_files() {
         assert!(readme.contains(&format!("```rust,ignore\n{snippet}```\n")));
     }
     assert_eq!(readme.matches("```rust,ignore").count(), 2);
+
+    // The card and the table shown are the ones those two tests read.
+    let card = include_str!("../consumer/easyants-card.toml").replace("\r\n", "\n");
+    assert!(readme.contains(&format!("```toml\n{card}```\n")));
+    let reference = include_str!("../consumer/docs/REFERENCE.md").replace("\r\n", "\n");
+    let (_title, table) = reference.split_once("\n\n").unwrap();
+    assert!(readme.contains(&format!("```markdown\n{table}```\n")));
 }

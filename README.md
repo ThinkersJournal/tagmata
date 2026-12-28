@@ -2,9 +2,15 @@
 
 Common building blocks for the Ant suite: one source for a program's name, version and about text, and a shared exit-code convention.
 
+## Install
+
+`cargo add tagmata`, and for the test helpers `cargo add --dev tagmata --features check`. Take 0.0.2 or newer:
+0.0.0 is an empty placeholder.
+
 ## Hello
 
-`Identity` is the name, version and `description` from **your** `Cargo.toml`. `Exit` is 0 ok, 1 failure, 2 usage.
+`Identity` is the name, version and `description` from **your** `Cargo.toml`. Without a `description`,
+`identity!()` does not compile. `Exit` is 0 ok, 1 failure, 2 usage.
 
 ```rust
 // SPDX-License-Identifier: MIT OR Apache-2.0
@@ -102,6 +108,12 @@ fn one_sentence() {
 }
 ```
 
+The card is a TOML file with a `sentence` string; its other keys are not read:
+
+```toml
+sentence = "A stand-in Ant for tagmata's tests."
+```
+
 The tagline is the first paragraph under the README's first `# ` heading, badge and comment lines skipped, its lines
 joined with a space. The comparison is exact, final full stop included.
 
@@ -126,7 +138,22 @@ fn documented() {
 }
 ```
 
-The code is the first cell of each row. Only the set of codes is checked, not what a row says about them.
+The heading may be of any level. The first table under it, before the next heading, is read: a header row, the
+`|---|` line, then one row per code.
+
+```markdown
+## Exit statuses
+
+| Code | Meaning |
+|---|---|
+| 0 | done |
+| 1 | failure |
+| 2 | usage |
+| 3 | CI is red |
+```
+
+The code is the first cell of each row, with or without backticks. Only the set of codes is checked, not what a
+row says about them.
 
 Rust 1.89 or newer. Licence: MIT OR Apache-2.0.
 
