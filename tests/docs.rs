@@ -46,3 +46,10 @@ fn our_own_description_and_tagline_agree() {
     )
     .unwrap();
 }
+
+#[test]
+fn the_readme_http_hello_is_the_example_file() {
+    let readme = include_str!("../README.md").replace("\r\n", "\n");
+    let example = include_str!("../examples/http_hello.rs").replace("\r\n", "\n");
+    assert!(readme.contains(&format!("```rust\n{example}```\n")));
+}

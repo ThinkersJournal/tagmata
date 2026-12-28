@@ -10,7 +10,7 @@ T3. Product identity: `Identity`, `identity!` and `check::one_sentence`. Built, 
 
 T4. Exit codes: `Exit`, `exit_codes!` and `check::exit_table`. Built, not yet published.
 
-T5. HTTP about and health handlers. Only after T3 and T4 merge.
+T5. HTTP about and health handlers: `http::about` and `http::health`. Built, not yet published.
 
 T6. Adoption: offer each Ant's lane a small pull request, through pm-ants, once T3 and T4 are on crates.io. No Ant uses tagmata yet.
 

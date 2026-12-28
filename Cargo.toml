@@ -24,3 +24,6 @@ check = ["dep:toml"]
 
 [dependencies]
 toml = { version = "1.2.3", optional = true }
+
+[dev-dependencies]
+serde_json = "1.0.157"

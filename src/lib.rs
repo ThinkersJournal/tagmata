@@ -2,11 +2,13 @@
 //!
 //! [`Identity`] is a program's name, version and about text, taken once from its Cargo metadata.
 //! [`Exit`] is the shared exit-code base, and [`exit_codes!`] declares a program's own set.
+//! [`http`] makes `/about` and `/health` replies for any HTTP server.
 
 #![deny(missing_docs)]
 
 #[cfg(feature = "check")]
 pub mod check;
+pub mod http;
 
 /// A program's name, version and about text. Build it with [`identity!`].
 ///
