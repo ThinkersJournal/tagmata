@@ -1,9 +1,26 @@
 [package]
 name = "tagmata"
-version = "0.0.0"
-edition = "2021"
-description = "Reserved name: common building blocks for the Ant suite (no code yet)."
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.89"
+description = "Common building blocks for the Ant suite: one source for a program's name, version and about text, and a shared exit-code convention."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/ThinkersJournal/tagmata"
 readme = "README.md"
 publish = true
+exclude = [".github/", "consumer/", "HANDOFF.md", "ROADMAP.md", "deny.toml"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+# `consumer` stands in for an Ant: a second package, so the tests can tell its metadata from tagmata's.
+[workspace]
+members = [".", "consumer"]
+default-members = [".", "consumer"]
+
+[features]
+# Test helpers only (`tagmata::check`); enable it from `[dev-dependencies]`.
+check = ["dep:toml"]
+
+[dependencies]
+toml = { version = "1.2.3", optional = true }
