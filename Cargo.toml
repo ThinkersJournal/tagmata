@@ -1,6 +1,6 @@
 [package]
 name = "tagmata"
-version = "0.0.0"
+version = "0.0.1"
 edition = "2024"
 rust-version = "1.89"
 description = "Common building blocks for the Ant suite: one source for a program's name, version and about text, and a shared exit-code convention."
