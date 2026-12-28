@@ -1,6 +1,7 @@
 use std::io::{BufRead, BufReader, Read, Write};
-use std::net::TcpStream;
+use std::net::{Shutdown, TcpStream};
 use std::process::{Child, Command, Stdio};
+use std::time::Duration;
 use tagmata::{Identity, http};
 
 #[test]
@@ -66,13 +67,22 @@ fn the_hello_server_answers_about_and_health() {
     BufReader::new(server.0.stdout.take().unwrap())
         .read_line(&mut address)
         .unwrap();
-    let get = |path: &str| {
-        let mut stream = TcpStream::connect(address.trim()).unwrap();
-        write!(stream, "GET {path} HTTP/1.1\r\nhost: hello\r\n\r\n").unwrap();
+    let connect = || {
+        let stream = TcpStream::connect(address.trim()).unwrap();
+        // A server that hangs fails the test instead of hanging it.
+        stream
+            .set_read_timeout(Some(Duration::from_secs(30)))
+            .unwrap();
+        stream
+    };
+    let request = |method: &str, path: &str| {
+        let mut stream = connect();
+        write!(stream, "{method} {path} HTTP/1.1\r\nhost: hello\r\n\r\n").unwrap();
         let mut reply = String::new();
         stream.read_to_string(&mut reply).unwrap();
         reply
     };
+    let get = |path: &str| request("GET", path);
     let about = get("/about");
     assert!(about.starts_with("HTTP/1.1 200 "));
     assert!(
@@ -87,4 +97,27 @@ fn the_hello_server_answers_about_and_health() {
     );
     assert!(get("/health").ends_with(r#"{"status":"ok"}"#));
     assert!(get("/other").starts_with("HTTP/1.1 404 "));
+    for method in ["HEAD", "POST"] {
+        let refused = request(method, "/health");
+        assert!(refused.starts_with("HTTP/1.1 404 "));
+        assert!(refused.ends_with("\r\n\r\n"));
+    }
+
+    // Malformed, oversized and unfinished requests: the server closes them and goes on answering.
+    let huge = format!("GET /health HTTP/1.1\r\nx: {}\r\n\r\n", "a".repeat(65536));
+    for bad in [
+        &b"\xff\xfe\r\n\r\n"[..],
+        huge.as_bytes(),
+        b"GET /health HTTP/1.1\r\n",
+    ] {
+        let mut stream = connect();
+        // The server may close before it has read everything, so neither call has to succeed.
+        let _ = stream.write_all(bad);
+        let _ = stream.shutdown(Shutdown::Write);
+        let _ = stream.read_to_end(&mut Vec::new());
+        assert!(get("/health").ends_with(r#"{"status":"ok"}"#));
+    }
+    let silent = connect();
+    assert!(get("/health").ends_with(r#"{"status":"ok"}"#));
+    drop(silent);
 }
