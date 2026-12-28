@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 //! `/about` and `/health` replies for any HTTP server: tagmata makes the status, type and body, you send them.
 
 use crate::Identity;

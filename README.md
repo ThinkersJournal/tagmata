@@ -7,6 +7,7 @@ Common building blocks for the Ant suite: one source for a program's name, versi
 `Identity` is the name, version and `description` from **your** `Cargo.toml`. `Exit` is 0 ok, 1 failure, 2 usage.
 
 ```rust
+// SPDX-License-Identifier: MIT OR Apache-2.0
 const ID: tagmata::Identity = tagmata::identity!();
 
 fn main() -> std::process::ExitCode {
@@ -32,6 +33,7 @@ The server below uses the standard library alone. It answers only `GET`, serves 
 two seconds for each read, so it is a hello and not a server for the open internet: use your own HTTP server there.
 
 ```rust
+// SPDX-License-Identifier: MIT OR Apache-2.0
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::time::Duration;

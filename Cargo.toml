@@ -1,6 +1,6 @@
 [package]
 name = "tagmata"
-version = "0.0.2"
+version.workspace = true
 edition = "2024"
 rust-version = "1.89"
 description = "Common building blocks for the Ant suite: one source for a program's name, version and about text, and a shared exit-code convention."
@@ -14,6 +14,10 @@ exclude = [".github/", "consumer/", "HANDOFF.md", "ROADMAP.md", "deny.toml"]
 all-features = true
 
 # `consumer` stands in for an Ant: a second package, so the tests can tell its metadata from tagmata's.
+# One version for the whole project.
+[workspace.package]
+version = "0.0.2"
+
 [workspace]
 members = [".", "consumer"]
 default-members = [".", "consumer"]

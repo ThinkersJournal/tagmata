@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 //! Test helpers: fail when two descriptions of one thing disagree. Feature `check`.
 
 use std::fmt;
