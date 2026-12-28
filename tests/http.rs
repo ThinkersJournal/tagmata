@@ -74,7 +74,7 @@ fn the_hello_server_answers_about_and_health() {
         reply
     };
     let about = get("/about");
-    assert!(about.starts_with("HTTP/1.1 200 "), "{about}");
+    assert!(about.starts_with("HTTP/1.1 200 "));
     assert!(
         about.ends_with(
             &http::about(&Identity::new(
