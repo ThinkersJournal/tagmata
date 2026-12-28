@@ -138,7 +138,7 @@ fn documented() {
 }
 ```
 
-The heading may be of any level. The first table under it, before the next heading, is read: a header row, the
+The first table under the heading, before the next heading, is read: a header row, the
 `|---|` line, then one row per code.
 
 ```markdown
