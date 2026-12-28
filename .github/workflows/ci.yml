@@ -51,6 +51,8 @@ jobs:
         with:
           toolchain: stable
       - run: cargo test --no-fail-fast
+      # `tagmata::check` and its tests exist only with the `check` feature.
+      - run: cargo test --no-fail-fast --all-features
 
   # The README says "Rust 1.89 or newer" and Cargo.toml says rust-version = "1.89": build everything on exactly that.
   msrv:
