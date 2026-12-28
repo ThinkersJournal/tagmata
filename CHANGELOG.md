@@ -2,7 +2,7 @@
 
 Pre-1.0: a breaking change moves the second number.
 
-## Unreleased
+## 0.0.2 - 2026-12-28 (allocated by pm-assist; additive)
 
 - `http::about` and `http::health`: replies for `/about` and `/health` that any HTTP server can send.
 
