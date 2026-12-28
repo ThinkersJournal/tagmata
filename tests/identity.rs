@@ -27,3 +27,42 @@ fn an_empty_version_is_refused() {
 fn an_empty_about_is_refused() {
     let _ = Identity::new("n", "1", "");
 }
+
+// `identity!()` reads Cargo's variables, so only a real package without a `description` shows the refusal.
+#[test]
+fn identity_in_a_package_without_a_description_does_not_compile() {
+    let tagmata = env!("CARGO_MANIFEST_DIR").replace('\\', "/");
+    let check = |name: &str, description: &str| {
+        let package = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+        std::fs::create_dir_all(package.join("src")).unwrap();
+        std::fs::write(
+            package.join("Cargo.toml"),
+            format!(
+                "[package]\nname = \"{name}\"\nversion = \"1.0.0\"\nedition = \"2024\"\n{description}\n\
+                 [dependencies]\ntagmata = {{ path = \"{tagmata}\" }}\n\n[workspace]\n"
+            ),
+        )
+        .unwrap();
+        std::fs::write(
+            package.join("src/lib.rs"),
+            "pub const ID: tagmata::Identity = tagmata::identity!();\n",
+        )
+        .unwrap();
+        std::process::Command::new(env!("CARGO"))
+            .args(["check", "--offline", "--quiet"])
+            .env("CARGO_TARGET_DIR", package.join("target"))
+            .current_dir(&package)
+            .output()
+            .unwrap()
+    };
+    let with = check("with-description", "description = \"Has one.\"\n");
+    assert!(
+        with.status.success(),
+        "{}",
+        String::from_utf8_lossy(&with.stderr)
+    );
+    let without = check("without-description", "");
+    let errors = String::from_utf8_lossy(&without.stderr);
+    assert!(!without.status.success());
+    assert!(errors.contains("the about text is empty"), "{errors}");
+}

@@ -117,7 +117,12 @@ tagmata::exit_codes! {
 
 #[test]
 fn documented() {
-    tagmata::check::exit_table(include_str!("../docs/REFERENCE.md"), "Exit statuses", &Status::CODES).unwrap();
+    tagmata::check::exit_table(
+        include_str!("../docs/REFERENCE.md"),
+        "Exit statuses",
+        &Status::CODES,
+    )
+    .unwrap();
 }
 ```
 
