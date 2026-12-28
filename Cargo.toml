@@ -13,11 +13,11 @@ exclude = [".github/", "consumer/", "HANDOFF.md", "ROADMAP.md", "deny.toml"]
 [package.metadata.docs.rs]
 all-features = true
 
-# `consumer` stands in for an Ant: a second package, so the tests can tell its metadata from tagmata's.
 # One version for the whole project.
 [workspace.package]
 version = "0.0.2"
 
+# `consumer` stands in for an Ant: a second package, so the tests can tell its metadata from tagmata's.
 [workspace]
 members = [".", "consumer"]
 default-members = [".", "consumer"]
