@@ -1,11 +1,14 @@
 [package]
 name = "tagmata-consumer"
-version = "0.0.0"
+version.workspace = true
 edition = "2024"
 rust-version = "1.89"
 description = "A stand-in Ant for tagmata's tests."
 license = "MIT OR Apache-2.0"
 publish = false
+
+[features]
+check = ["tagmata/check"]
 
 [dependencies]
 tagmata = { path = ".." }

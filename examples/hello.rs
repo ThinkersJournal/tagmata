@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 const ID: tagmata::Identity = tagmata::identity!();
 
 fn main() -> std::process::ExitCode {

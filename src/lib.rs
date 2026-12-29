@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 //! Common building blocks for the Ant suite.
 //!
 //! [`Identity`] is a program's name, version and about text, taken once from its Cargo metadata.
