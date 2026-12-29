@@ -118,7 +118,7 @@ dependencies = [
 
 [[package]]
 name = "tagmata"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "serde_json",
  "toml",
@@ -126,7 +126,7 @@ dependencies = [
 
 [[package]]
 name = "tagmata-consumer"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "tagmata",
 ]

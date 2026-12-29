@@ -15,7 +15,7 @@ all-features = true
 
 # One version for the whole project.
 [workspace.package]
-version = "0.0.2"
+version = "0.0.3"
 
 # `consumer` stands in for an Ant: a second package, so the tests can tell its metadata from tagmata's.
 [workspace]
